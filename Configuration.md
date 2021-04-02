@@ -21,16 +21,18 @@ Further on you can add allowed Types.
 # Methods of generating a Benchmark
 
 ## General Parameters
-`endpoint`
-`owlFile`
-`seed`
-`types`
-`maxIndividualsPerExampleConcept`
-`percentageOfPositiveExamples`
-`percentageOfNegativeExamples`
-`maxNoOfExamples`
-`minNoOfExamples`
-`removeLiterals`
+| parameter | Description | default |
+|--------|--------------------|------|
+|`endpoint` | The SPARQL endpoint containing the TBox and ABox | - |
+|`owlFile` | The ontology (TBox) file | - |
+|`seed` | A seed for every random | 1 |
+|`types` | The allowed types, whereas empty or not set means every class type is allowed | |
+|`maxIndividualsPerExampleConcept` | The maximum Individuals which should be added to the final ABox per concept (positive as well as negative) | 200 |
+|`percentageOfPositiveExamples` | The percentage of positive examples which should be kept from the `maxIndividualsPerExampleConcept` for the learning problem  | 0.5 |
+|`percentageOfNegativeExamples` | The percentage of negative examples which should be kept from the `maxIndividualsPerExampleConcept` for the learning problem  | 0.5 |
+|`maxNoOfExamples` | At most this amount of postive (resp. negative) examples should be kept for the learning problem. | 30 |
+|`minNoOfExamples` | At least this amount of postive (resp. negative) examples should be kept for the learning problem. However if there are less individuals than the value, it will just take the individuals. | 5 |
+|`removeLiterals` | If the final TBox+ABox should be pruned from Literals and thus making the file smaller. | false |
 
 ## use positive and negative concepts
 `concepts: positives/negatives`
