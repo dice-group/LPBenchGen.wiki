@@ -11,7 +11,9 @@ Furthermore if the concept is itself a complex expression (so not a class) it wi
 
 ### Example
 positive concept: `Band and  (hasAlbum some (Album and hasAwards some Award))`
-This concept will yield all of the following negative concepts
+
+This concept will yield all of the following negative concepts:
+
 * `not Band and  (hasAlbum some (Album and hasAwards some Award))`
 * `Band and not((hasAlbum some (Album and hasAwards some Award)))`
 * `Band and (hasAlbum some not((Album and hasAwards some Award)))`
