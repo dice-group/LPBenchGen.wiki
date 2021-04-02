@@ -20,11 +20,36 @@ Further on you can add allowed Types.
 
 # Methods of generating a Benchmark
 
+## General Parameters
+`endpoint`
+`owlFile`
+`seed`
+`types`
+`maxIndividualsPerExampleConcept`
+`percentageOfPositiveExamples`
+`percentageOfNegativeExamples`
+`maxNoOfExamples`
+`minNoOfExamples`
+`removeLiterals`
+
 ## use positive and negative concepts
+`concepts: positives/negatives`
+
+### Example
 
 ## use positive concepts
+`concepts: positives:`
+
+### Example
 
 ## generate concepts 
+`maxGenerateConcepts`
+`maxConceptLength`
+`minConceptLength`
+`maxDepth`
+`inferDirectSuperClasses`
+`endpointInfersRules`
+`namespace`
 
 ### Example
 ```yaml
