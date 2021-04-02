@@ -21,6 +21,8 @@ Further on you can add allowed Types.
 # Methods of generating a Benchmark
 
 ## General Parameters
+These parameters are set for all three methods. 
+
 | parameter | Description | default |
 |--------|--------------------|------|
 |`endpoint` | The SPARQL endpoint containing the TBox and ABox | - |
@@ -35,23 +37,92 @@ Further on you can add allowed Types.
 |`removeLiterals` | If the final TBox+ABox should be pruned from Literals and thus making the file smaller. | false |
 
 ## use positive and negative concepts
-`concepts: positives/negatives`
+Additionally to the above parameters you can set the concepts. 
+This is basically just a list of positives and negatives concepts.
+
+```yaml
+concepts: 
+   - positive: POSITIVE_CONCEPT
+     negatives:
+       - NEGATIVE_CONCEPT1
+       ...
+   - positive: ...
+     negatives ...
+```
 
 ### Example
+```yaml
+endpoint: http://dbpedia.org/sparql
+owlFile: ./dbpedia.owl
+types:
+  - http://dbpedia.org/ontology/Work
+  - http://dbpedia.org/ontology/Band
+  - http://dbpedia.org/ontology/MusicalArtist
+  - http://dbpedia.org/ontology/Album
+  - http://dbpedia.org/ontology/Actor
+  - http://dbpedia.org/ontology/MusicGenre
+maxIndividualsPerExampleConcept: 30
+percentageOfPositiveExamples: 0.5
+percentageOfNegativeExamples: 0.5
+maxNoOfExamples: 30
+minNoOfExamples: 5
+concepts:
+  - positive: Band and hasAlbum some Album
+    negatives: 
+      - not Band and hasAlbum some Album
+      - Band and not (hasAlbum some Album)
+  - positive: Actor and MusicalArtist
+    negatives: 
+      - Actor and not MusicalArtist
+      - not Actor and MusicalArtist
+```
 
 ## use positive concepts
-`concepts: positives:`
+If you want to generate negative concepts for all or just some positive concepts, just remove the negatives.
+
+```yaml
+concepts: 
+   - positive: POSITIVE_CONCEPT #here all negatives concepts will be generated
+   - positive: ... #not here though
+     negatives ...
+```
 
 ### Example
+```yaml
+endpoint: http://dbpedia.org/sparql
+owlFile: ./dbpedia.owl
+types:
+  - http://dbpedia.org/ontology/Work
+  - http://dbpedia.org/ontology/Band
+  - http://dbpedia.org/ontology/MusicalArtist
+  - http://dbpedia.org/ontology/Album
+  - http://dbpedia.org/ontology/Actor
+  - http://dbpedia.org/ontology/MusicGenre
+maxIndividualsPerExampleConcept: 30
+percentageOfPositiveExamples: 0.5
+percentageOfNegativeExamples: 0.5
+maxNoOfExamples: 30
+minNoOfExamples: 5
+concepts:
+  - positive: Band and hasAlbum some Album
+  - positive: Actor and MusicalArtist
+    negatives: 
+      - Actor and not MusicalArtist
+      - not Actor and MusicalArtist
+```
 
-## generate concepts 
-`maxGenerateConcepts`
-`maxConceptLength`
-`minConceptLength`
-`maxDepth`
-`inferDirectSuperClasses`
-`endpointInfersRules`
-`namespace`
+## Generate Concepts 
+Additionally to the general parameters you can set the following parameters which indicate how to generate positive concepts
+
+| parameter | Description | default |
+|--------|--------------------|------|
+|`maxGenerateConcepts`| The amount of concepts which should be generated (might be less) | 20 | 
+|`maxConceptLength`| The maximum length a concept is allowed to be. | 10 |
+|`minConceptLength`| The minimum length a concept is allowed to be. | 4 |
+|`maxDepth`| The recursive depth on how deep a concept should constructed (ignore in most cases) | 2 |
+|`inferDirectSuperClasses`| If direct super Classes (e.g. Person for Artist) should be allowed during the construction of a concept. | true |
+|`endpointInfersRules`| If the triple store infers rules directly set this to true and you get better concepts and examples. | false |
+|`namespace`| The namespace in which a class or rule/property has to reside in. if empty or not set all are allowed. | (optional) |
 
 ### Example
 ```yaml
