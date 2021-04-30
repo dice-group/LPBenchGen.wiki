@@ -6,7 +6,7 @@ There are 3 main ways to generate a LP benchmark.
 1. The first one is to use a gold standard positive concept, which represents one learning problem and furthermore provide concepts which won't fit the positive concept (we call them negative concepts wrt a positive concept). 
 This negative concept should be close to the positive one but yield other individuals 
 
-e.g. `Politician and hasParents some Person` can have multiple negative concepts such as `Artist and hasParents some Person` and `Politician and not (hasParents some Person)` while the latter obv. wouldn't yield results.
+e.g. `Politician and hasParents some Person` can have multiple negative concepts such as `not Politician and hasParents some Person` and `Politician and not (hasParents some Person)` while the latter obv. wouldn't yield results.
 
 2. However it might be a lot of work to add for all positive concepts multiple useful negative concepts. 
 Hence LPBenchGen can generate negative concepts out of positives and you only provide positive concepts
